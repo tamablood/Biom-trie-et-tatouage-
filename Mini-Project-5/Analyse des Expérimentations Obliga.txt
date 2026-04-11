@@ -1,0 +1,22 @@
+Analyse des Expérimentations Obligatoires
+
+A. Distance Euclidienne vs Cosinus
+Distance Euclidienne : Mesure la distance littérale entre les extrémités de deux vecteurs dans un espace à 512 dimensions. Elle est très sensible à l'ampleur globale (luminosité/contraste de l'image). Un seuil d'environ 0,8 est typique.
+
+Similarité Cosinus : Mesure uniquement l'angle entre les deux vecteurs, sans tenir compte de leur longueur. Cela la rend beaucoup plus robuste face aux changements de conditions d'éclairage. Un seuil d'environ 0,5 est typique.
+
+B. Étudier l’effet du seuil (0,4, 0,6, 0,8)
+Le seuil contrôle la sévérité du système de sécurité. En supposant l'utilisation de la distance euclidienne :
+
+Seuil = 0,4 (Strict / Haute Sécurité) : Le système exige une similitude presque parfaite.
+Effet : Taux élevé de Faux Rejets. Il risque de vous bloquer même s'il s'agit de vous, simplement à cause d'un chapeau ou d'un mauvais éclairage. Zéro fausse acceptation.
+
+Seuil = 0,6 (Équilibré) : Le seuil opérationnel standard. Il offre un bon équilibre entre l'accès aux utilisateurs autorisés et le blocage des intrus.
+
+Seuil = 0,8+ (Souple / Basse Sécurité) : Le système est très indulgent.
+Effet : Taux élevé de Fausses Acceptations. Vous entrerez facilement, mais le système pourrait aussi laisser passer quelqu'un qui vous ressemble vaguement.
+
+C. Tester différentes images
+Même personne : Les modèles de Deep Learning excellent ici. Contrairement à l'ACP (TP04), FaceNet identifiera correctement la même personne même si elle sourit, regarde légèrement de côté ou se trouve sous un éclairage différent.
+
+Personnes différentes : Les vecteurs pointeront dans des directions totalement différentes dans l'espace à 512 dimensions, garantissant un refus définitif.
