@@ -1,0 +1,10 @@
+pillow
+matplotlib
+numpy
+scikit-image
+opencv-python
+scipy
+tensorflow
+keras
+mtcnn
+keras-facenet
