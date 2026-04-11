@@ -1,0 +1,17 @@
+Analysis Questions (Questions d’Analyse)
+Here are the formal answers to the theoretical questions requested in your lab document.
+
+1. Pourquoi PCA nécessite un bon alignement des visages ? 
+PCA compare les visages globalement, pixel par pixel. Si les visages ne sont pas alignés (par exemple, les yeux ne sont pas à la même position), la variance mathématique calculée par la PCA représentera le déplacement physique du visage au lieu de représenter les différences d'identité réelles.
+
+2. Que se passe-t-il si k est trop faible ? 
+C'est le phénomène de sous-apprentissage (underfitting). Le modèle ne conserve que la structure globale du visage (la forme de la tête, l'éclairage moyen) mais perd les détails distinctifs nécessaires pour différencier deux individus. Tous les visages auront tendance à se ressembler mathématiquement.
+
+3. Que se passe-t-il si k est trop élevé ? 
+C'est le phénomène de surapprentissage (overfitting). La PCA va commencer à encoder le "bruit" des images d'entraînement (expressions faciales exactes de ce jour-là, ombres spécifiques, arrière-plan). Le modèle aura d'excellents résultats sur la base d'entraînement mais échouera sur de nouvelles photos.
+
+4. Pourquoi la distance Euclidienne est adaptée dans l’espace PCA ? 
+La PCA transforme les pixels corrélés en un nouveau système de coordonnées (les composantes principales) qui sont orthogonales entre elles. Dans cet espace vectoriel linéaire et indépendant, la similarité géométrique la plus naturelle entre deux points est la ligne droite qui les relie, soit la distance Euclidienne.
+
+5. Quelles sont les limites d’Eigenfaces face aux variations d’illumination ? 
+C'est la plus grande faiblesse de la méthode PCA. Les premières composantes principales (celles qui capturent le plus de variance) capturent presque toujours la direction de l'éclairage et les ombres avant de capturer l'identité du visage. Un même visage éclairé par la gauche et par la droite produira deux projections très éloignées dans l'espace PCA.
